@@ -325,6 +325,11 @@ namespace mamba::specs
             j["constrains"] = constrains;
         }
 
+        if (!flags.empty())
+        {
+            j["flags"] = flags;
+        }
+
         return j;
     }
 
@@ -454,6 +459,7 @@ namespace mamba::specs
                 p.track_features,
                 p.dependencies,
                 p.constrains,
+                p.flags,
                 p.signatures,
                 p.python_site_packages_path,
                 p.defaulted_keys
@@ -523,6 +529,15 @@ namespace mamba::specs
         {
             j["constrains"] = pkg.constrains;
         }
+        
+        if (pkg.flags.empty())
+        {
+            j["flags"] = nlohmann::json::array();
+        }
+        else
+        {
+            j["flags"] = pkg.flags;
+        }
     }
 
     void from_json(const nlohmann::json& j, PackageInfo& pkg)
@@ -574,5 +589,6 @@ namespace mamba::specs
 
         pkg.dependencies = j.value("depends", std::vector<std::string>());
         pkg.constrains = j.value("constrains", std::vector<std::string>());
+        pkg.flags = j.value("flags", std::vector<std::string>());
     }
 }
