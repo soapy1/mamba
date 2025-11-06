@@ -36,6 +36,7 @@ namespace mamba::specs
         j["license"] = p.license;
         j["license_family"] = p.license_family;
         j["timestamp"] = p.timestamp;
+        j["flags"] = p.flags;
     }
 
     void from_json(const nlohmann::json& j, RepoDataPackage& p)
@@ -93,6 +94,7 @@ namespace mamba::specs
         deserialize_maybe_missing(j, "license", p.license);
         deserialize_maybe_missing(j, "license_family", p.license_family);
         deserialize_maybe_missing(j, "timestamp", p.timestamp);
+        deserialize_maybe_missing(j, "flags", p.flags);
     }
 
     void to_json(nlohmann::json& j, const ChannelInfo& info)

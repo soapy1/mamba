@@ -53,6 +53,7 @@ namespace
         j["platform"] = nullptr;
         j["depends"] = nl::json::array({ "libsolv>=1.0" });
         j["constrains"] = nl::json::array();
+        j["flags"] = nl::json::array({"release"});
         j["track_features"] = nl::json::array();
         {
             const auto p = j.get<RepoDataPackage>();
@@ -69,6 +70,7 @@ namespace
             REQUIRE(p.constrains.empty());
             REQUIRE(p.track_features.empty());
             REQUIRE_FALSE(p.noarch.has_value());
+            REQUIRE(p.flags == decltype(p.flags){ "release" });
         }
         j["noarch"] = "python";
         {
@@ -129,6 +131,7 @@ namespace
         j["packages"]["mamba-1.0-h12345.tar.bz2"]["depends"] = nl::json::array({ "libsolv>=1.0" });
         j["packages"]["mamba-1.0-h12345.tar.bz2"]["constrains"] = nl::json::array();
         j["packages"]["mamba-1.0-h12345.tar.bz2"]["track_features"] = nl::json::array();
+        j["packages"]["mamba-1.0-h12345.tar.bz2"]["flags"] = nl::json::array({"release"});
         j["conda_packages"] = nl::json::object();
         j["removed"][0] = "bad-package.tar.gz";
 

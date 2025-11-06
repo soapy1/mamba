@@ -124,6 +124,9 @@ namespace mamba::specs
          * Note that sometimes this is specified in seconds and sometimes in milliseconds.
          */
         std::optional<std::size_t> timestamp = {};
+
+        /** Specification for the package flags. */
+        std::vector<std::string> flags = {};
     };
 
     /**
